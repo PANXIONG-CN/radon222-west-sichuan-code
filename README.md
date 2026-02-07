@@ -6,6 +6,23 @@ Reproducibility scripts for groundwater radon anomaly detection analysis in west
 This repository provides code for core experiment reproduction scripts and required source modules.
 It does not include manuscript/source text files.
 
+## Data (Zenodo)
+- DOI: `10.5281/zenodo.18518985`
+- Landing page: `https://doi.org/10.5281/zenodo.18518985`
+
+The Zenodo record provides processed data used for reproducibility (no raw observations).
+
+## Data usage
+1. Download the Zenodo archive from the DOI page.
+2. Unzip it at the repository root so that `output/` is created under this repo.
+3. Confirm key files exist:
+   - `output/features_Ganzi.csv`
+   - `output/features_GuzanHaizi.csv`
+   - `output/supplementary/no_time_features_results.csv`
+4. Run core scripts.
+
+Detailed instructions: see `DATA_USAGE.md`.
+
 ## Environment
 ```bash
 uv sync --frozen
