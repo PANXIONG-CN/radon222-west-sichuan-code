@@ -1,0 +1,68 @@
+[project]
+name = "radon-earthquake-precursor"
+version = "0.1.0"
+description = "Deep learning for earthquake precursor detection using groundwater radon data in Western Sichuan"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # Core scientific computing
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scipy>=1.11.0",
+    # Machine learning
+    "scikit-learn>=1.3.0",
+    # Explainability (temporarily disabled for Python 3.12 compatibility)
+    # "shap>=0.44.0",
+    # "lime>=0.2.0",
+    # Visualization
+    "matplotlib>=3.7.0",
+    "seaborn>=0.13.0",
+    # Experiment tracking
+    "tensorboard>=2.15.0",
+    "tqdm>=4.66.0",
+    # Data processing
+    "requests>=2.31.0",
+    "openpyxl>=3.1.0",
+    # Development
+    "jupyter>=1.0.0",
+    "ipykernel>=6.25.0",
+    "xgboost>=3.1.2",
+    "adjusttext>=1.3.0",
+    "pygmt>=0.13.0",
+    "notebooklm-py[browser]>=0.3.2",
+    "pypdf>=6.6.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.11.0",
+    "isort>=5.12.0",
+]
+explain = [
+    "shap>=0.44.0",
+    "numba>=0.56.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+
+[tool.uv]
+env = { LD_LIBRARY_PATH = "/home/panxiong/miniforge3/lib" }

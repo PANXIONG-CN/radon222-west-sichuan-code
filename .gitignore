@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+
+# UV/虚拟环境
+.venv/
+.uv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 输出目录（生成文件不纳入版本控制）
+output/
+
+# LaTeX templates (vendor assets)
+paper/Latex-templates/
+
+# TeX sync artifacts
+*.synctex*
+
+# LaTeX build artifacts (paper)
+paper/build/
+paper/manuscript/build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# 大文件
+*.pdf
+*.rar
+*.zip
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.log
+
+# 环境变量文件
+.env
+
+# 稿件生成的图片（保留 PDF 源文件）
+paper/manuscript/*.png
+
+# 稿件临时/备份文件
+paper/manuscript/fig_workflow_review_log.json
+paper/manuscript/manuscript-0.tex
+paper/manuscript_backup_*/
+
+# 外部数据（不纳入版本控制）
+20251229流体数据用于联合基金项目/
+气象数据/
+data-exogenous/
