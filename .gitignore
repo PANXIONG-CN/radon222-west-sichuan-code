@@ -19,6 +19,12 @@ __pycache__/
 # 输出目录（生成文件不纳入版本控制）
 output/
 
+# Zenodo archive and root metadata created when it is extracted here
+/radon222_processed_data_*.zip
+/DATA_DICTIONARY.md
+/README_DATA.md
+/SHA256SUMS
+
 # LaTeX templates (vendor assets)
 paper/Latex-templates/
 
@@ -56,6 +62,13 @@ Thumbs.db
 
 # 环境变量文件
 .env
+
+# Private-research-repository material must never enter this public code repo
+/data-Radon-222/
+/paper/
+/submissions/
+/review_plan/
+/tasks/
 
 # 稿件生成的图片（保留 PDF 源文件）
 paper/manuscript/*.png

@@ -4,6 +4,7 @@
 验证模型的空间泛化能力
 """
 
+import argparse
 import sys
 import warnings
 from pathlib import Path
@@ -221,9 +222,7 @@ def plot_results(results: list):
     """Generate publication-quality figures"""
     colors = get_color_palette()
 
-    # Output directory for paper figures
-    PAPER_FIGURES_DIR = PROJECT_ROOT / 'paper' / 'paper-final' / 'figures'
-    PAPER_FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    figure_dir = RESULTS_DIR
 
     stations = [r['test_station'] for r in results]
     r_scores = [r['R_score'] for r in results]
@@ -261,7 +260,7 @@ def plot_results(results: list):
     # Save with review
     saved_files, result = review_and_save_figure(
         fig1,
-        PAPER_FIGURES_DIR / 'fig_spatial_cv',
+        figure_dir / 'fig_spatial_cv',
         formats=['pdf', 'png'],
         dpi=300,
         doc_type='journal',
@@ -271,10 +270,18 @@ def plot_results(results: list):
     )
     plt.close(fig1)
 
-    print(f"Figure saved: {PAPER_FIGURES_DIR / 'fig_spatial_cv.pdf'}")
+    print(f"Figure saved: {figure_dir / 'fig_spatial_cv.pdf'}")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Experiment 2.2: leave-one-station-out spatial validation"
+    )
+    return parser.parse_args()
 
 
 def main():
+    parse_args()
     print("=" * 80)
     print("Experiment 2.2: Spatial Leave-One-Out Cross-Validation")
     print("Testing model generalization across different stations")

@@ -658,13 +658,9 @@ def plot_comparison(results: list[dict]) -> None:
     # Add panel labels (A, B, C) in Nature/Science style
     add_panel_labels(axes)
 
-    # Output directory for paper figures
-    output_dir = PROJECT_ROOT / "paper" / "paper-final" / "figures"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
     saved_files, result = review_and_save_figure(
         fig,
-        output_dir / "fig_time_feature_comparison",
+        RESULTS_DIR / "fig_time_feature_comparison",
         formats=['pdf', 'png'],
         dpi=300,
         doc_type='journal',
@@ -740,13 +736,9 @@ def plot_feature_importance_comparison(results: list[dict]) -> None:
     # Add panel labels (A, B) in Nature/Science style
     add_panel_labels(axes)
 
-    # Output directory for paper figures
-    output_dir = PROJECT_ROOT / "paper" / "paper-final" / "figures"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
     saved_files, result = review_and_save_figure(
         fig,
-        output_dir / "fig_feature_importance_comparison",
+        RESULTS_DIR / "fig_feature_importance_comparison",
         formats=['pdf', 'png'],
         dpi=300,
         doc_type='journal',
@@ -789,7 +781,7 @@ def parse_args() -> argparse.Namespace:
         "--bootstrap-alpha",
         type=float,
         default=0.05,
-        help="CI 显著性水平 alpha（默认 0.05 -> 95% CI）",
+        help="CI 显著性水平 alpha（默认 0.05 -> 95 percent CI）",
     )
     parser.add_argument(
         "--optimize-alarm-params",

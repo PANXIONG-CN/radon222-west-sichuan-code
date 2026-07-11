@@ -6,6 +6,7 @@
 方案2: 1975-2015训练 → 2016-2025测试（包含泸定地震）
 """
 
+import argparse
 import sys
 import warnings
 from pathlib import Path
@@ -270,9 +271,7 @@ def plot_results(all_results: list):
     """Generate publication-quality figures"""
     colors = get_color_palette()
 
-    # Output directory for paper figures
-    PAPER_FIGURES_DIR = PROJECT_ROOT / 'paper' / 'paper-final' / 'figures'
-    PAPER_FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    figure_dir = RESULTS_DIR
 
     # Prepare data
     stations = []
@@ -328,7 +327,7 @@ def plot_results(all_results: list):
 
     saved_files, result = review_and_save_figure(
         fig1,
-        PAPER_FIGURES_DIR / 'fig_temporal_cv',
+        figure_dir / 'fig_temporal_cv',
         formats=['pdf', 'png'],
         dpi=300,
         doc_type='journal',
@@ -353,7 +352,7 @@ def plot_results(all_results: list):
 
     saved_files, result = review_and_save_figure(
         fig2,
-        PAPER_FIGURES_DIR / 'fig_temporal_cv_sensitivity',
+        figure_dir / 'fig_temporal_cv_sensitivity',
         formats=['pdf', 'png'],
         dpi=300,
         doc_type='journal',
@@ -363,11 +362,19 @@ def plot_results(all_results: list):
     )
     plt.close(fig2)
 
-    print(f"Figure saved: {PAPER_FIGURES_DIR / 'fig_temporal_cv.pdf'}")
-    print(f"Figure saved: {PAPER_FIGURES_DIR / 'fig_temporal_cv_sensitivity.pdf'}")
+    print(f"Figure saved: {figure_dir / 'fig_temporal_cv.pdf'}")
+    print(f"Figure saved: {figure_dir / 'fig_temporal_cv_sensitivity.pdf'}")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Experiment 1.3: temporal cross-validation"
+    )
+    return parser.parse_args()
 
 
 def main():
+    parse_args()
     print("=" * 80)
     print("Experiment 1.3: Temporal Cross-Validation")
     print("Testing model generalization on independent time periods")

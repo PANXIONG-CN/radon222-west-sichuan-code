@@ -524,13 +524,9 @@ def plot_hindcast_vs_forward_chaining(
     ax.set_xlabel("Station")
     ax.legend(frameon=False, loc='upper right', fontsize=6)
 
-    # Output directory for paper figures
-    output_dir = PROJECT_ROOT / "paper" / "paper-final" / "figures"
-    output_dir.mkdir(parents=True, exist_ok=True)
-
     saved_files, result = review_and_save_figure(
         fig,
-        output_dir / "fig_forward_chaining",
+        RESULTS_DIR / "fig_forward_chaining",
         formats=['pdf', 'png'],
         dpi=300,
         doc_type='journal',
@@ -640,7 +636,7 @@ def main() -> None:
     print(f"Saved: {summary_csv}")
 
     plot_hindcast_vs_forward_chaining(summary_df, hindcast, None)
-    print("Figure saved to paper/paper-final/figures/fig_forward_chaining.pdf")
+    print(f"Figure saved: {RESULTS_DIR / 'fig_forward_chaining.pdf'}")
 
 
 if __name__ == "__main__":
